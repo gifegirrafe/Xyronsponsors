@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>XyronSponsor</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:linear-gradient(to right,#020202 0%,#03110a 25%,#062116 55%,#0a2b1d 75%,#123a29 100%);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      height:68px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 5%;
+      background:linear-gradient(to right,rgba(0,0,0,0.96),rgba(5,25,15,0.95),rgba(8,35,22,0.92));
+      border-bottom:1px solid rgba(0,255,136,0.06);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+    }
+
+    .logo-section{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo-icon{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:black;
+      font-size:22px;
+      font-weight:bold;
+      box-shadow:0 0 10px rgba(0,210,111,0.15);
+    }
+
+    .logo-text h1{
+      font-size:20px;
+      line-height:1;
+      letter-spacing:0.5px;
+    }
+
+    .logo-text p{
+      color:#7f7f7f;
+      font-size:11px;
+      margin-top:2px;
+    }
+
+    nav{
+      display:flex;
+      gap:28px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover,
+    .active{
+      color:#00d26f;
+    }
+
+    .login-btn,
+    .logout-btn{
+      text-decoration:none;
+      padding:10px 20px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:transparent;
+      color:white;
+      font-size:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .login-btn:hover,
+    .logout-btn:hover{
+      background:#00d26f;
+      color:black;
+      border-color:#00d26f;
+    }
+
+    .user-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .welcome-text{
+      color:#00d26f;
+      font-size:14px;
+      font-weight:bold;
+    }
+
+    .hero{
+      min-height:88vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px 20px 80px;
+      background:linear-gradient(to right,rgba(0,0,0,0.15),rgba(0,210,111,0.03));
+    }
+
+    .hero-content{
+      max-width:760px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 20px;
+      border-radius:30px;
+      border:1px solid rgba(0,210,111,0.16);
+      background:rgba(0,210,111,0.03);
+      color:#00d26f;
+      font-size:14px;
+      margin-bottom:24px;
+    }
+
+    .hero h2{
+      font-size:58px;
+      line-height:1.1;
+      margin-bottom:22px;
+    }
+
+    .hero h2 span{
+      color:#00d26f;
+    }
+
+    .hero p{
+      color:#bdbdbd;
+      font-size:19px;
+      line-height:1.7;
+      margin-bottom:34px;
+    }
+
+    .main-btn{
+      display:inline-block;
+      text-decoration:none;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      padding:14px 28px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .main-btn:hover{
+      transform:scale(1.03);
+    }
+
+    .separator{
+      width:88%;
+      height:1px;
+      margin:auto;
+      background:linear-gradient(to right,transparent,rgba(0,210,111,0.12),transparent);
+    }
+
+    .how-section{
+      padding:90px 8%;
+      text-align:center;
+    }
+
+    .how-section h2{
+      font-size:34px;
+      margin-bottom:12px;
+    }
+
+    .section-text{
+      color:#a9a9a9;
+      font-size:16px;
+      margin-bottom:50px;
+    }
+
+    .cards-container{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:18px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.015);
+      border-radius:18px;
+      padding:28px;
+      text-align:left;
+      border:1px solid rgba(0,210,111,0.05);
+      transition:0.3s;
+      backdrop-filter:blur(6px);
+    }
+
+    .card:hover{
+      border-color:rgba(0,210,111,0.12);
+    }
+
+    .card h3{
+      margin:18px 0 12px;
+      font-size:20px;
+      color:white;
+    }
+
+    .card p{
+      color:#aaaaaa;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .icon{
+      width:38px;
+      height:38px;
+      border-radius:10px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,210,111,0.06);
+      color:#00d26f;
+      font-weight:bold;
+      font-size:16px;
+    }
+
+    .blue{
+      background:rgba(0,140,255,0.08);
+      color:#53a7ff;
+    }
+
+    .small-card{
+      grid-column:1/2;
+    }
+
+    .big-card{
+      grid-column:2/3;
+      grid-row:2/3;
+      border-radius:18px;
+      padding:30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      text-align:left;
+      border:1px solid rgba(0,210,111,0.06);
+      background:linear-gradient(to right,rgba(0,210,111,0.04),rgba(0,210,111,0.10));
+    }
+
+    .big-card h3{
+      font-size:24px;
+      margin-bottom:8px;
+    }
+
+    .big-card p{
+      color:#c8ffe0;
+      font-size:14px;
+    }
+
+    .request-btn{
+      text-decoration:none;
+      background:#00d26f;
+      color:black;
+      padding:12px 20px;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .request-btn:hover{
+      transform:scale(1.03);
+    }
+
+    @media(max-width:900px){
+      header{
+        flex-direction:column;
+        height:auto;
+        padding:18px;
+        gap:16px;
+      }
+
+      nav{
+        gap:16px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h2{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .logo-text h1{
+        font-size:18px;
+      }
+
+      .cards-container{
+        grid-template-columns:1fr;
+      }
+
+      .big-card{
+        grid-column:auto;
+        grid-row:auto;
+        flex-direction:column;
+        gap:20px;
+        text-align:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo-section">
+      <div class="logo-icon">X</div>
+
+      <div class="logo-text">
+        <h1>XYRONSPONSOR</h1>
+        <p>Creator Sponsorship Platform</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="xyronsponsor.html" class="active">Home</a>
+      <a href="xyronsponsorfaq.html">FAQ</a>
+      <a href="payments.html">Payments</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <div id="authArea"></div>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        ⚡ Now accepting creators
+      </div>
+
+      <h2>
+        Turn your clips into
+        <span>real revenue</span>
+      </h2>
+
+      <p>
+        Join exclusive campaigns, upload your best clips,
+        and start earning through creator sponsorships.
+      </p>
+
+      <a href="campaigns.html" class="main-btn">
+        Explore Campaigns
+      </a>
+
+    </div>
+
+  </section>
+
+  <div class="separator"></div>
+
+  <section class="how-section">
+
+    <h2>How XyronSponsor Works</h2>
+
+    <p class="section-text">
+      A simple process designed to help creators grow and earn through sponsorship campaigns.
+    </p>
+
+    <div class="cards-container">
+
+      <div class="card">
+        <div class="icon">▶</div>
+        <h3>1. Join Campaigns</h3>
+        <p>
+          Browse active brand campaigns and choose opportunities that match your audience and content style.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">$</div>
+        <h3>2. Earn Per View</h3>
+        <p>
+          Upload your content and get rewarded based on the engagement and views your clips generate.
+        </p>
+      </div>
+
+      <div class="card small-card">
+        <div class="icon blue">⌘</div>
+        <h3>3. Get Paid</h3>
+        <p>
+          Track your earnings easily through your creator dashboard and receive secure payouts.
+        </p>
+      </div>
+
+      <div class="big-card">
+        <div>
+          <h3>Ready to start earning?</h3>
+          <p>
+            Join our creator community and start monetizing your content today.
+          </p>
+        </div>
+
+        <a href="creatorlogin.html" class="request-btn">
+          Request Access
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+    let authArea = document.getElementById("authArea");
+
+    let loggedIn = localStorage.getItem("xyronLoggedIn");
+    let creatorName = localStorage.getItem("xyronCurrentName");
+
+    if(loggedIn === "true"){
+      authArea.innerHTML = `
+        <div class="user-area">
+          <span class="welcome-text">${creatorName}</span>
+          <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+      `;
+    } else {
+      authArea.innerHTML = `
+        <a href="creatorlogin.html" class="login-btn">
+          Creator Login
+        </a>
+      `;
+    }
+
+    function logoutUser(){
+      localStorage.removeItem("xyronLoggedIn");
+      localStorage.removeItem("xyronCurrentUser");
+      localStorage.removeItem("xyronCurrentName");
+
+      window.location.reload();
+    }
+  </script>
+
+</body>
+</html>

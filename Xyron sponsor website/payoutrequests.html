@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>XyronSponsor Payout Requests</title>
+
+  <script>
+    if(localStorage.getItem("xyronLoggedIn") !== "true"){
+      window.location.href = "creatorlogin.html";
+    }
+  </script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right,#020202,#03110a,#062116,#0a2b1d,#123a29);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      height:68px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 5%;
+      background:linear-gradient(to right,rgba(0,0,0,0.96),rgba(5,25,15,0.95),rgba(8,35,22,0.92));
+      border-bottom:1px solid rgba(0,255,136,0.06);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+    }
+
+    .logo-section{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo-icon{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:black;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .logo-text h1{
+      font-size:20px;
+      line-height:1;
+    }
+
+    .logo-text p{
+      color:#7f7f7f;
+      font-size:11px;
+      margin-top:2px;
+    }
+
+    nav{
+      display:flex;
+      gap:28px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover,
+    .active{
+      color:#00d26f;
+    }
+
+    .logout-btn{
+      padding:10px 20px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:transparent;
+      color:white;
+      font-size:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .logout-btn:hover{
+      background:#00d26f;
+      color:black;
+    }
+
+    .page{
+      min-height:100vh;
+      padding:70px 8%;
+    }
+
+    .top-area{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:30px;
+      margin-bottom:45px;
+    }
+
+    .top-area h2{
+      font-size:54px;
+      line-height:1.1;
+    }
+
+    .top-area h2 span{
+      color:#00d26f;
+    }
+
+    .top-area p{
+      color:#bdbdbd;
+      font-size:18px;
+      margin-top:15px;
+      line-height:1.7;
+    }
+
+    .stats-box{
+      min-width:230px;
+      padding:24px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.018);
+      border:1px solid rgba(0,210,111,0.08);
+      text-align:center;
+    }
+
+    .stats-box h3{
+      font-size:34px;
+      color:#00d26f;
+    }
+
+    .stats-box p{
+      color:#aaa;
+      margin-top:8px;
+    }
+
+    .requests-panel{
+      background:rgba(255,255,255,0.018);
+      border:1px solid rgba(0,210,111,0.08);
+      border-radius:24px;
+      padding:30px;
+      backdrop-filter:blur(8px);
+    }
+
+    .panel-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:24px;
+      gap:20px;
+    }
+
+    .panel-header h3{
+      font-size:26px;
+    }
+
+    .request-list{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .request-card{
+      padding:24px;
+      border-radius:20px;
+      background:rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.05);
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:22px;
+      align-items:center;
+    }
+
+    .request-card h4{
+      color:#00d26f;
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .request-card p{
+      color:#aaa;
+      font-size:14px;
+      line-height:1.7;
+      margin-top:4px;
+      word-break:break-all;
+    }
+
+    .request-right{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .amount-box,
+    .status-box{
+      min-width:150px;
+      padding:16px;
+      border-radius:16px;
+      background:rgba(0,210,111,0.05);
+      border:1px solid rgba(0,210,111,0.08);
+      text-align:center;
+    }
+
+    .box-label{
+      color:#aaa;
+      font-size:14px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .amount-value{
+      color:#00d26f;
+      font-size:28px;
+      font-weight:900;
+    }
+
+    .status-value{
+      font-size:22px;
+      font-weight:900;
+    }
+
+    .pending{
+      color:#ffd166;
+    }
+
+    .approved{
+      color:#00d26f;
+    }
+
+    .rejected{
+      color:#ff5c5c;
+    }
+
+    .paid{
+      color:#53a7ff;
+    }
+
+    .video-links{
+      margin-top:14px;
+      padding:14px;
+      border-radius:14px;
+      background:rgba(255,255,255,0.018);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .video-links strong{
+      color:white;
+    }
+
+    .empty-box{
+      padding:24px;
+      border-radius:18px;
+      background:rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.05);
+      color:#aaa;
+      line-height:1.7;
+    }
+
+    @media(max-width:900px){
+      header{
+        height:auto;
+        flex-direction:column;
+        padding:18px;
+        gap:16px;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:16px;
+      }
+
+      .top-area{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .top-area h2{
+        font-size:38px;
+      }
+
+      .request-card{
+        grid-template-columns:1fr;
+      }
+
+      .request-right{
+        justify-content:flex-start;
+        flex-wrap:wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo-section">
+      <div class="logo-icon">X</div>
+
+      <div class="logo-text">
+        <h1>XYRONSPONSOR</h1>
+        <p>Creator Sponsorship Platform</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="xyronsponsor.html">Home</a>
+      <a href="payments.html">Payments</a>
+      <a href="payoutrequests.html" class="active">My Payouts</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <button class="logout-btn" onclick="logoutUser()">Logout</button>
+
+  </header>
+
+  <section class="page">
+
+    <div class="top-area">
+      <div>
+        <h2>
+          My <span>Payout Requests</span>
+        </h2>
+
+        <p>
+          Track all payout requests you submitted and check their current status.
+        </p>
+      </div>
+
+      <div class="stats-box">
+        <h3 id="totalRequests">0</h3>
+        <p>Total Requests</p>
+      </div>
+    </div>
+
+    <div class="requests-panel">
+
+      <div class="panel-header">
+        <h3>Requested Payments</h3>
+      </div>
+
+      <div class="request-list" id="requestList"></div>
+
+    </div>
+
+  </section>
+
+  <script>
+    let currentUser = localStorage.getItem("xyronCurrentUser");
+
+    function getStatusClass(status){
+      if(status === "Approved"){
+        return "approved";
+      }
+
+      if(status === "Rejected"){
+        return "rejected";
+      }
+
+      if(status === "Paid"){
+        return "paid";
+      }
+
+      return "pending";
+    }
+
+    function showPayoutRequests(){
+      let allRequests = JSON.parse(localStorage.getItem("payoutRequests")) || [];
+
+      let myRequests = allRequests.filter(function(request){
+        return request.creatorEmail === currentUser;
+      });
+
+      let requestList = document.getElementById("requestList");
+      let totalRequests = document.getElementById("totalRequests");
+
+      requestList.innerHTML = "";
+      totalRequests.textContent = myRequests.length;
+
+      if(myRequests.length === 0){
+        requestList.innerHTML = `
+          <div class="empty-box">
+            No payout requests yet. Go to the Payments page and request payout from your approved videos.
+          </div>
+        `;
+        return;
+      }
+
+      myRequests.forEach(function(request){
+        let status = request.status || "Pending";
+        let statusClass = getStatusClass(status);
+
+        let linksHTML = "";
+
+        request.videos.forEach(function(video, index){
+          linksHTML += `
+            <p>
+              <strong>Video ${index + 1}:</strong>
+              ${video.link}
+            </p>
+          `;
+        });
+
+        let card = document.createElement("div");
+        card.className = "request-card";
+
+        card.innerHTML = `
+          <div>
+            <h4>${request.method}</h4>
+            <p><strong>Payment Address:</strong> ${request.address}</p>
+            <p><strong>Date:</strong> ${request.date}</p>
+
+            <div class="video-links">
+              ${linksHTML}
+            </div>
+          </div>
+
+          <div class="request-right">
+            <div class="amount-box">
+              <div class="box-label">Amount</div>
+              <div class="amount-value">$${request.amount}</div>
+            </div>
+
+            <div class="status-box">
+              <div class="box-label">Status</div>
+              <div class="status-value ${statusClass}">${status}</div>
+            </div>
+          </div>
+        `;
+
+        requestList.appendChild(card);
+      });
+    }
+
+    function logoutUser(){
+      localStorage.removeItem("xyronLoggedIn");
+      localStorage.removeItem("xyronCurrentUser");
+      localStorage.removeItem("xyronCurrentName");
+
+      window.location.href = "creatorlogin.html";
+    }
+
+    showPayoutRequests();
+  </script>
+
+</body>
+</html>

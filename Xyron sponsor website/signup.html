@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XyronSponsor Sign Up</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#020202,#03110a,#082b19,#020202);
+      color:white;
+    }
+
+    .box{
+      width:420px;
+      padding:42px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.035);
+      border:1px solid rgba(0,210,111,0.12);
+      box-shadow:0 0 35px rgba(0,210,111,0.12);
+      backdrop-filter:blur(10px);
+      text-align:center;
+    }
+
+    .logo{
+      width:72px;
+      height:72px;
+      margin:0 auto 25px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:36px;
+      font-weight:bold;
+    }
+
+    h1{font-size:42px;margin-bottom:12px;}
+    .subtitle{color:#aaa;font-size:16px;margin-bottom:35px;}
+
+    .input-group{text-align:left;margin-bottom:22px;}
+
+    label{
+      display:block;
+      color:#bdbdbd;
+      font-size:15px;
+      margin-bottom:9px;
+    }
+
+    input{
+      width:100%;
+      padding:16px 18px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:#050505;
+      color:white;
+      font-size:16px;
+      outline:none;
+    }
+
+    input:focus{border-color:#00d26f;}
+
+    button{
+      width:100%;
+      padding:16px;
+      margin-top:12px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .bottom-text{
+      margin-top:26px;
+      color:#9d9d9d;
+      font-size:15px;
+    }
+
+    .bottom-text a{
+      color:#00d26f;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    @media(max-width:500px){
+      .box{width:90%;padding:30px;}
+      h1{font-size:34px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <div class="logo">X</div>
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">Join XyronSponsor as a creator</p>
+
+    <form onsubmit="signupUser(event)">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label>Create Password</label>
+        <input type="password" id="password" placeholder="Create password" required>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p class="bottom-text">
+      Already have an account?
+      <a href="creatorlogin.html">Login</a>
+    </p>
+  </div>
+
+  <script>
+    function signupUser(event){
+      event.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim().toLowerCase();
+      let password = document.getElementById("password").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("xyronUsers")) || [];
+
+      let existingUser = users.find(user => user.email === email);
+
+      if(existingUser){
+        alert("Account already exists. Please login.");
+        window.location.href = "creatorlogin.html";
+        return;
+      }
+
+      users.push({
+        name: name,
+        email: email,
+        password: password
+      });
+
+      localStorage.setItem("xyronUsers", JSON.stringify(users));
+
+      alert("Account created successfully! Please login.");
+      window.location.href = "creatorlogin.html";
+    }
+  </script>
+
+</body>
+</html>
